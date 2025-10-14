@@ -1,0 +1,15 @@
+.eachTodo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button {
+  color: #ff0b37;
+  border: 2px solid #ff0b37;
+  background-color: transparent;
+  border-radius: 8px;
+  width: 90px;
+  height: 30px;
+  margin: 0 10px 0 10px;
+}
