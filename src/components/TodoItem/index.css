@@ -4,6 +4,17 @@
   align-items: center;
 }
 
+.title {
+  text-decoration: line-through;
+}
+
+.title-input {
+  font-size: 16px;
+  padding: 4px;
+  width: 25vw;
+  outline: none;
+}
+
 button {
   color: #ff0b37;
   border: 2px solid #ff0b37;
@@ -12,4 +23,8 @@ button {
   width: 90px;
   height: 30px;
   margin: 0 10px 0 10px;
+}
+
+p {
+  width: 30vw;
 }

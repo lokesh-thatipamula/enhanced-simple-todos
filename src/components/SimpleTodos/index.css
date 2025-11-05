@@ -3,6 +3,7 @@
   min-height: 100vh;
   padding: 5vw;
   display: flex;
+  justify-content: center;
   align-items: center;
 }
 

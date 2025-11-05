@@ -1,4 +1,5 @@
 import {Component} from 'react'
+
 import './index.css'
 import TodoItem from '../TodoItem'
 
@@ -38,7 +39,7 @@ const initialTodosList = [
 ]
 
 class SimpleTodos extends Component {
-  state = {todosList: initialTodosList}
+  state = {todosList: initialTodosList, id: initialTodosList.length, item: ''}
 
   deleteTodo = id => {
     const {todosList} = this.state
@@ -46,13 +47,65 @@ class SimpleTodos extends Component {
     this.setState({todosList: filteredTodosList})
   }
 
+  updateItem = evt => {
+    this.setState({item: evt.target.value})
+  }
+
+  onAddTodo = () => {
+    const {item, id} = this.state
+
+    const temp = item.split(' ')
+
+    const last = temp[temp.length - 1]
+
+    if (Number(last)) {
+      temp.pop()
+      const s = temp.join(' ')
+
+      for (let i = 0; i < Number(last); i + 1) {
+        if (s.trim() !== '') {
+          initialTodosList.push({
+            id: id + i,
+            title: s,
+          })
+        }
+      }
+      this.setState(prevState => ({
+        todosList: initialTodosList,
+        id: prevState.id + Number(last),
+        item: '',
+      }))
+    } else if (item.trim() !== '') {
+      initialTodosList.push({
+        id: id + 1,
+        title: item,
+      })
+      this.setState(prevState => ({
+        todosList: initialTodosList,
+        id: prevState.id + 1,
+        item: '',
+      }))
+    }
+  }
+
   render() {
-    const {todosList} = this.state
+    const {todosList, item} = this.state
 
     return (
       <div className="bg">
         <div className="container">
           <h1>Simple Todos</h1>
+          <div>
+            <input
+              className="title-input"
+              type="textbox"
+              value={item}
+              onChange={this.updateItem}
+            />
+            <button type="button" onClick={this.onAddTodo}>
+              Add
+            </button>
+          </div>
           <ul>
             {todosList.map(each => (
               <TodoItem
